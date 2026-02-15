@@ -89,19 +89,20 @@ snake-deluxe play \
   --width 40 \
   --height 20 \
   --speed 120 \
-  --players 2 \
+  --multiplayer \
   --powerups
 ```
 
 #### Available Flags
 
-| Flag         | Description                |
-|--------------|----------------------------|
-| `--width`    | Board width                |
-| `--height`   | Board height               |
-| `--speed`    | Tick speed in milliseconds |
-| `--players`  | Number of players (1 or 2) |
-| `--powerups` | Enable powerups            |
+| Flag            | Description                      |
+|-----------------|----------------------------------|
+| `--quick`       | Enable quick start with defaults |
+| `--width`       | Board width                      |
+| `--height`      | Board height                     |
+| `--speed`       | Tick speed in milliseconds       |
+| `--multiplayer` | Enable local multiplayer         |
+| `--powerups`    | Enable powerups                  |
 
 Run:
 
