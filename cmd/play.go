@@ -5,7 +5,6 @@ import (
 	"os"
 
 	tea "github.com/charmbracelet/bubbletea"
-	"github.com/neilsmahajan/snake-deluxe/internal/harmonica_tui"
 	"github.com/neilsmahajan/snake-deluxe/internal/tui"
 	"github.com/spf13/cobra"
 )
@@ -111,19 +110,19 @@ func playSnakeGame(cmd *cobra.Command, _ []string) {
 	fmt.Printf("Starting game: %dx%d, speed=%d, multiplayer=%v, powerups=%v\n",
 		config.width, config.height, config.speed, config.multiplayer, config.powerups)
 
-	// gameModel := tui.NewGameModel(config.width, config.height, config.speed, config.multiplayer, config.powerups)
-	// gameProgram := tea.NewProgram(gameModel, tea.WithAltScreen())
-	// if _, err := gameProgram.Run(); err != nil {
-	// 	fmt.Printf("Error running game: %v\n", err)
-	// 	os.Exit(1)
-	// }
-
-	harmonicaModel := harmonica_tui.NewHarmonicaModel()
-	harmonicaProgram := tea.NewProgram(harmonicaModel, tea.WithAltScreen(), tea.WithMouseCellMotion())
-	if _, err := harmonicaProgram.Run(); err != nil {
-		fmt.Printf("Error running harmonica: %v\n", err)
+	gameModel := tui.NewGameModel(config.width, config.height, config.speed, config.multiplayer, config.powerups)
+	gameProgram := tea.NewProgram(gameModel, tea.WithAltScreen())
+	if _, err := gameProgram.Run(); err != nil {
+		fmt.Printf("Error running game: %v\n", err)
 		os.Exit(1)
 	}
+
+	// harmonicaModel := harmonica_tui.NewHarmonicaModel()
+	// harmonicaProgram := tea.NewProgram(harmonicaModel, tea.WithAltScreen(), tea.WithMouseCellMotion())
+	// if _, err := harmonicaProgram.Run(); err != nil {
+	// 	fmt.Printf("Error running harmonica: %v\n", err)
+	// 	os.Exit(1)
+	// }
 }
 
 func retrieveGameConfigs(cmd *cobra.Command) (*GameConfig, bool) {

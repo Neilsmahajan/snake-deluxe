@@ -3,16 +3,17 @@ package tui
 import (
 	"time"
 
-	"github.com/charmbracelet/bubbles/textinput"
 	tea "github.com/charmbracelet/bubbletea"
 )
 
 type GameModel struct {
-	Width       int
-	Height      int
-	Speed       time.Duration
-	Multiplayer bool
-	Powerups    bool
+	Width            int
+	Height           int
+	Speed            time.Duration
+	Multiplayer      bool
+	Powerups         bool
+	cells            cellbuffer
+	targetX, targetY float64
 }
 
 func NewGameModel(width, height, speed int, multiplayer, powerups bool) GameModel {
@@ -22,9 +23,10 @@ func NewGameModel(width, height, speed int, multiplayer, powerups bool) GameMode
 		Speed:       time.Duration(speed) * time.Millisecond,
 		Multiplayer: multiplayer,
 		Powerups:    powerups,
+		cells:       cellbuffer{},
 	}
 }
 
 func (gameModel GameModel) Init() tea.Cmd {
-	return textinput.Blink
+	return gameModel.animate()
 }

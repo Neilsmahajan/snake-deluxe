@@ -1,5 +1,5 @@
 package tui
 
 func (gameModel GameModel) View() string {
-	return "Game view - not implemented yet"
+	return gameModel.cells.String()
 }
