@@ -2,7 +2,10 @@ package cmd
 
 import (
 	"fmt"
+	"os"
 
+	tea "github.com/charmbracelet/bubbletea"
+	"github.com/neilsmahajan/snake-deluxe/internal/tui"
 	"github.com/spf13/cobra"
 )
 
@@ -99,12 +102,51 @@ func parseFlags(cmd *cobra.Command) (*GameConfig, error) {
 }
 
 func playSnakeGame(cmd *cobra.Command, _ []string) {
-	_, err := parseFlags(cmd)
+	config, err := parseFlags(cmd)
 	if err != nil {
 		fmt.Println("Error validating flags:", err)
 		return
 	}
-	fmt.Println("play snake game called")
+
+	// Determine which settings still need user input.
+	promptCfg := tui.PromptConfig{
+		PromptWidth:       !cmd.Flags().Changed("width"),
+		PromptHeight:      !cmd.Flags().Changed("height"),
+		PromptMultiplayer: !cmd.Flags().Changed("multiplayer"),
+		PromptPowerups:    !cmd.Flags().Changed("powerups"),
+
+		Width:       config.width,
+		Height:      config.height,
+		Multiplayer: config.multiplayer,
+		Powerups:    config.powerups,
+	}
+
+	needsPrompt := (promptCfg.PromptWidth || promptCfg.PromptHeight ||
+		promptCfg.PromptMultiplayer || promptCfg.PromptPowerups) && !cmd.Flags().Changed("quick")
+
+	if needsPrompt {
+		m := tui.InitialModel(promptCfg)
+		p := tea.NewProgram(m)
+		finalModel, err := p.Run()
+		if err != nil {
+			fmt.Printf("Alas, there's been an error: %v", err)
+			os.Exit(1)
+		}
+
+		result := finalModel.(tui.Model).Result()
+		if result.Cancelled {
+			fmt.Println("Game cancelled.")
+			return
+		}
+
+		config.width = result.Width
+		config.height = result.Height
+		config.multiplayer = result.Multiplayer
+		config.powerups = result.Powerups
+	}
+
+	fmt.Printf("Starting game: %dx%d, speed=%d, multiplayer=%v, powerups=%v\n",
+		config.width, config.height, config.speed, config.multiplayer, config.powerups)
 }
 
 func init() {
