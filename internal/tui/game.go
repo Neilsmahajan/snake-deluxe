@@ -7,13 +7,12 @@ import (
 )
 
 type GameModel struct {
-	Width            int
-	Height           int
-	Speed            time.Duration
-	Multiplayer      bool
-	Powerups         bool
-	cells            cellbuffer
-	targetX, targetY float64
+	Width       int
+	Height      int
+	Speed       time.Duration
+	Multiplayer bool
+	Powerups    bool
+	cells       cellbuffer
 }
 
 func NewGameModel(width, height, speed int, multiplayer, powerups bool) GameModel {

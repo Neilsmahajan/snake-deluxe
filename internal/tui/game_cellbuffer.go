@@ -2,10 +2,6 @@ package tui
 
 import "strings"
 
-const (
-	asterisk = "*"
-)
-
 type cellbuffer struct {
 	stride int
 	cells  []string
@@ -20,12 +16,12 @@ func (c *cellbuffer) init(w, h int) {
 	c.wipe()
 }
 
-func (c cellbuffer) set(x, y int) {
+func (c cellbuffer) set(x, y int, value string) {
 	i := y*c.stride + x
 	if i > len(c.cells)-1 || x < 0 || y < 0 || x >= c.width() || y >= c.height() {
 		return
 	}
-	c.cells[i] = asterisk
+	c.cells[i] = value
 }
 
 func (c *cellbuffer) wipe() {

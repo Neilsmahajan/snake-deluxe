@@ -9,14 +9,11 @@ import (
 type frameMsg struct{}
 
 func (gameModel GameModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
-	switch msg := msg.(type) {
+	switch msg.(type) {
 	case tea.KeyMsg:
 		return gameModel, tea.Quit
 	case tea.WindowSizeMsg:
-		if !gameModel.cells.ready() {
-			gameModel.targetX, gameModel.targetY = float64(msg.Width)/2, float64(msg.Height)/2
-		}
-		gameModel.cells.init(msg.Width, msg.Height)
+		gameModel.cells.init(gameModel.Width, gameModel.Height)
 		return gameModel, nil
 	case frameMsg:
 		if !gameModel.cells.ready() {
@@ -34,7 +31,7 @@ func (gameModel GameModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 }
 
 func (gameModel GameModel) animate() tea.Cmd {
-	return tea.Tick(time.Second/gameModel.Speed, func(_ time.Time) tea.Msg {
+	return tea.Tick(gameModel.Speed, func(_ time.Time) tea.Msg {
 		return frameMsg{}
 	})
 }
