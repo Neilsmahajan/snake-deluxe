@@ -43,16 +43,23 @@ func newGameConfig(quick bool, width, height, speed int, multiplayer, powerups b
 	}
 }
 
-func validateFlags(config *GameConfig) error {
+func validateFlags(cmd *cobra.Command, config *GameConfig) error {
+	if cmd.Flags().Changed("quick") && (cmd.Flags().Changed("width") || cmd.Flags().Changed("height") || cmd.Flags().Changed("speed") || cmd.Flags().Changed("multiplayer") || cmd.Flags().Changed("powerups")) {
+		return fmt.Errorf("cannot use --quick with other flags, as it overrides them")
+	}
+
 	if config.width <= 0 {
 		return fmt.Errorf("width must be a positive integer")
 	}
+
 	if config.height <= 0 {
 		return fmt.Errorf("height must be a positive integer")
 	}
+
 	if config.speed <= 0 {
 		return fmt.Errorf("speed must be a positive integer")
 	}
+
 	return nil
 }
 
@@ -88,7 +95,7 @@ func parseFlags(cmd *cobra.Command) (*GameConfig, error) {
 	}
 
 	config := newGameConfig(quick, width, height, speed, multiplayer, powerups)
-	return config, validateFlags(config)
+	return config, validateFlags(cmd, config)
 }
 
 func playSnakeGame(cmd *cobra.Command, _ []string) {
