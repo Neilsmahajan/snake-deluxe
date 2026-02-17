@@ -38,6 +38,9 @@ func (gameModel GameModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		// gameModel.y, gameModel.yVelocity = gameModel.spring.Update(gameModel.y, gameModel.yVelocity, gameModel.targetY)
 		// drawEllipse(&gameModel.Cells, gameModel.x, gameModel.y, 16, 8)
 		gameModel.SnakeGame.Tick()
+		if gameModel.SnakeGame.GameState == game.GameOver {
+			return gameModel, tea.Quit
+		}
 		return gameModel, gameModel.animate()
 	default:
 		return gameModel, nil
