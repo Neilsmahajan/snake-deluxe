@@ -15,14 +15,26 @@ func (gameModel GameModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		switch msg.String() {
 		case "ctrl+c", "esc":
 			return gameModel, tea.Quit
-		case "up", "k":
-			gameModel.SnakeGame.SnakeObject.ChangeDirection(game.Up)
-		case "down", "j":
-			gameModel.SnakeGame.SnakeObject.ChangeDirection(game.Down)
-		case "left", "h":
-			gameModel.SnakeGame.SnakeObject.ChangeDirection(game.Left)
-		case "right", "l":
-			gameModel.SnakeGame.SnakeObject.ChangeDirection(game.Right)
+
+		// Player 1 controls: WASD / vim keys
+		case "w", "k":
+			gameModel.SnakeGame.SnakeObjects[0].ChangeDirection(game.Up)
+		case "s", "j":
+			gameModel.SnakeGame.SnakeObjects[0].ChangeDirection(game.Down)
+		case "a", "h":
+			gameModel.SnakeGame.SnakeObjects[0].ChangeDirection(game.Left)
+		case "d", "l":
+			gameModel.SnakeGame.SnakeObjects[0].ChangeDirection(game.Right)
+
+		// Arrow keys: Player 2 in multiplayer, Player 1 in single-player
+		case "up":
+			gameModel.arrowSnake().ChangeDirection(game.Up)
+		case "down":
+			gameModel.arrowSnake().ChangeDirection(game.Down)
+		case "left":
+			gameModel.arrowSnake().ChangeDirection(game.Left)
+		case "right":
+			gameModel.arrowSnake().ChangeDirection(game.Right)
 		}
 	case tea.WindowSizeMsg:
 		// +2 for the border on each side
@@ -33,10 +45,6 @@ func (gameModel GameModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			return gameModel, nil
 		}
 
-		gameModel.Cells.wipe()
-		// gameModel.x, gameModel.xVelocity = gameModel.spring.Update(gameModel.x, gameModel.xVelocity, gameModel.targetX)
-		// gameModel.y, gameModel.yVelocity = gameModel.spring.Update(gameModel.y, gameModel.yVelocity, gameModel.targetY)
-		// drawEllipse(&gameModel.Cells, gameModel.x, gameModel.y, 16, 8)
 		gameModel.SnakeGame.Tick()
 		if gameModel.SnakeGame.GameState == game.GameOver {
 			return gameModel, tea.Quit
@@ -46,6 +54,15 @@ func (gameModel GameModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return gameModel, nil
 	}
 	return gameModel, nil
+}
+
+// arrowSnake returns the snake that arrow keys should control.
+// In multiplayer, arrows control player 2. In single-player, arrows control player 1.
+func (gameModel GameModel) arrowSnake() *game.Snake {
+	if gameModel.Multiplayer && len(gameModel.SnakeGame.SnakeObjects) > 1 {
+		return gameModel.SnakeGame.SnakeObjects[1]
+	}
+	return gameModel.SnakeGame.SnakeObjects[0]
 }
 
 func (gameModel GameModel) animate() tea.Cmd {

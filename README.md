@@ -119,13 +119,11 @@ for full options.
 ### Player 1
 
 - Arrow keys
+- `HJKL` (Vim keys)
 
 ### Player 2 (Multiplayer)
 
-- `W` — Up
-- `A` — Left
-- `S` — Down
-- `D` — Right
+- `WASD` keys
 
 ### Global
 

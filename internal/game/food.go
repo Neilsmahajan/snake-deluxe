@@ -1,9 +1,11 @@
 package game
 
 func (g *Game) SpawnFood() {
-	occupied := make(map[Point]bool, len(g.SnakeObject.Body))
-	for _, p := range g.SnakeObject.Body {
-		occupied[p] = true
+	occupied := make(map[Point]bool)
+	for _, snake := range g.SnakeObjects {
+		for _, p := range snake.Body {
+			occupied[p] = true
+		}
 	}
 
 	for {
@@ -16,11 +18,14 @@ func (g *Game) SpawnFood() {
 }
 
 func (g *Game) CheckFoodCollision() bool {
-	head := g.SnakeObject.Body[0]
-	if head == g.Food {
-		g.Score++
-		g.SpawnFood()
-		return true
+	for _, snake := range g.SnakeObjects {
+		head := snake.Body[0]
+		if head == g.Food {
+			g.Score++
+			snake.GrowCounter++
+			g.SpawnFood()
+			return true
+		}
 	}
 	return false
 }
