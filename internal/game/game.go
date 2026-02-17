@@ -29,3 +29,7 @@ func (g *Game) Tick() {
 func (g *Game) Init() {
 	g.snake = NewSnake(Point{X: g.Width / 2, Y: g.Height / 2}, Right)
 }
+
+func (g *Game) Snake() *Snake {
+	return g.snake
+}

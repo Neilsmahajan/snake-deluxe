@@ -13,7 +13,8 @@ func (gameModel GameModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.KeyMsg:
 		return gameModel, tea.Quit
 	case tea.WindowSizeMsg:
-		gameModel.cells.init(gameModel.Width, gameModel.Height)
+		// +2 for the border on each side
+		gameModel.cells.init(gameModel.Width+2, gameModel.Height+2)
 		return gameModel, nil
 	case frameMsg:
 		if !gameModel.cells.ready() {
