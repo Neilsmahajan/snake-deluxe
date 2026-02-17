@@ -8,7 +8,7 @@ type Game struct {
 	Speed       time.Duration
 	Multiplayer bool
 	Powerups    bool
-	snake       *Snake
+	SnakeObject *Snake
 }
 
 func NewGame(width, height int, speed time.Duration, multiplayer, powerups bool) *Game {
@@ -22,14 +22,14 @@ func NewGame(width, height int, speed time.Duration, multiplayer, powerups bool)
 }
 
 func (g *Game) Tick() {
-	g.snake.MoveSnake()
+	g.SnakeObject.MoveSnake()
 	// TODO: Add collision detection
 }
 
 func (g *Game) Init() {
-	g.snake = NewSnake(Point{X: g.Width / 2, Y: g.Height / 2}, Right)
+	g.SnakeObject = NewSnake(Point{X: g.Width / 2, Y: g.Height / 2}, Right)
 }
 
 func (g *Game) Snake() *Snake {
-	return g.snake
+	return g.SnakeObject
 }

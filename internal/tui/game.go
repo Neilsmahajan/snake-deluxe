@@ -13,8 +13,8 @@ type GameModel struct {
 	Speed       time.Duration
 	Multiplayer bool
 	Powerups    bool
-	cells       cellbuffer
-	snakeGame   *game.Game
+	Cells       cellbuffer
+	SnakeGame   *game.Game
 }
 
 func NewGameModel(width, height, speed int, multiplayer, powerups bool) GameModel {
@@ -27,8 +27,8 @@ func NewGameModel(width, height, speed int, multiplayer, powerups bool) GameMode
 		Speed:       speedDuration,
 		Multiplayer: multiplayer,
 		Powerups:    powerups,
-		cells:       cellbuffer{},
-		snakeGame:   sg,
+		Cells:       cellbuffer{},
+		SnakeGame:   sg,
 	}
 }
 

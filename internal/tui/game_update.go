@@ -4,32 +4,45 @@ import (
 	"time"
 
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/neilsmahajan/snake-deluxe/internal/game"
 )
 
 type frameMsg struct{}
 
 func (gameModel GameModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
-	switch msg.(type) {
+	switch msg := msg.(type) {
 	case tea.KeyMsg:
-		return gameModel, tea.Quit
+		switch msg.String() {
+		case "ctrl+c", "esc":
+			return gameModel, tea.Quit
+		case "up", "k":
+			gameModel.SnakeGame.SnakeObject.ChangeDirection(game.Up)
+		case "down", "j":
+			gameModel.SnakeGame.SnakeObject.ChangeDirection(game.Down)
+		case "left", "h":
+			gameModel.SnakeGame.SnakeObject.ChangeDirection(game.Left)
+		case "right", "l":
+			gameModel.SnakeGame.SnakeObject.ChangeDirection(game.Right)
+		}
 	case tea.WindowSizeMsg:
 		// +2 for the border on each side
-		gameModel.cells.init(gameModel.Width+2, gameModel.Height+2)
+		gameModel.Cells.init(gameModel.Width+2, gameModel.Height+2)
 		return gameModel, nil
 	case frameMsg:
-		if !gameModel.cells.ready() {
+		if !gameModel.Cells.ready() {
 			return gameModel, nil
 		}
 
-		gameModel.cells.wipe()
+		gameModel.Cells.wipe()
 		// gameModel.x, gameModel.xVelocity = gameModel.spring.Update(gameModel.x, gameModel.xVelocity, gameModel.targetX)
 		// gameModel.y, gameModel.yVelocity = gameModel.spring.Update(gameModel.y, gameModel.yVelocity, gameModel.targetY)
-		// drawEllipse(&gameModel.cells, gameModel.x, gameModel.y, 16, 8)
-		gameModel.snakeGame.Tick()
+		// drawEllipse(&gameModel.Cells, gameModel.x, gameModel.y, 16, 8)
+		gameModel.SnakeGame.Tick()
 		return gameModel, gameModel.animate()
 	default:
 		return gameModel, nil
 	}
+	return gameModel, nil
 }
 
 func (gameModel GameModel) animate() tea.Cmd {
