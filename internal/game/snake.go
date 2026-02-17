@@ -1,16 +1,18 @@
 package game
 
 type Snake struct {
-	Body      []Point
-	Direction Direction
+	Body        []Point
+	Direction   Direction
+	GrowCounter int
 }
 
 func NewSnake(initialPosition Point, initialDirection Direction) *Snake {
 	body := make([]Point, 1)
 	body[0] = initialPosition
 	return &Snake{
-		Body:      body,
-		Direction: initialDirection,
+		Body:        body,
+		Direction:   initialDirection,
+		GrowCounter: 0,
 	}
 }
 
@@ -30,7 +32,11 @@ func (snake *Snake) MoveSnake() {
 	}
 
 	snake.Body = append([]Point{newHead}, snake.Body...)
-	snake.Body = snake.Body[:len(snake.Body)-1]
+	if snake.GrowCounter > 0 {
+		snake.GrowCounter--
+	} else {
+		snake.Body = snake.Body[:len(snake.Body)-1]
+	}
 }
 
 func (snake *Snake) ChangeDirection(newDirection Direction) {

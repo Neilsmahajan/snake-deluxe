@@ -1,6 +1,9 @@
 package game
 
-import "time"
+import (
+	"math/rand"
+	"time"
+)
 
 type Game struct {
 	Width       int
@@ -10,6 +13,9 @@ type Game struct {
 	Powerups    bool
 	SnakeObject *Snake
 	GameState   GameState
+	Food        Point
+	Score       int
+	random      *rand.Rand
 }
 
 func NewGame(width, height int, speed time.Duration, multiplayer, powerups bool) *Game {
@@ -19,21 +25,29 @@ func NewGame(width, height int, speed time.Duration, multiplayer, powerups bool)
 		Speed:       speed,
 		Multiplayer: multiplayer,
 		Powerups:    powerups,
+		Score:       0,
+		Food:        Point{},
+		random:      rand.New(rand.NewSource(time.Now().UnixNano())),
 	}
 }
 
 func (g *Game) Tick() {
 	g.SnakeObject.MoveSnake()
-	// TODO: Add collision detection
+
 	if g.collisionDetected() {
-		// Handle game over logic here (e.g., reset game, update score, etc.)
 		g.GameState = GameOver
+		return
+	}
+
+	if g.CheckFoodCollision() {
+		g.SnakeObject.GrowCounter++
 	}
 }
 
 func (g *Game) Init() {
 	g.SnakeObject = NewSnake(Point{X: g.Width / 2, Y: g.Height / 2}, Right)
 	g.GameState = Playing
+	g.SpawnFood()
 }
 
 func (g *Game) Snake() *Snake {

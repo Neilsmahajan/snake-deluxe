@@ -49,5 +49,9 @@ func (gameModel GameModel) View() string {
 		gameModel.Cells.set(p.X+1, p.Y+1, char)
 	}
 
+	// Draw food
+	food := gameModel.SnakeGame.Food
+	gameModel.Cells.set(food.X+1, food.Y+1, "●")
+
 	return gameModel.Cells.String()
 }
