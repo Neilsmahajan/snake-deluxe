@@ -21,8 +21,8 @@ func (g *Game) CheckFoodCollision() bool {
 	for _, snake := range g.SnakeObjects {
 		head := snake.Body[0]
 		if head == g.Food {
-			g.Score++
 			snake.GrowCounter++
+			snake.Score++
 			g.SpawnFood()
 			return true
 		}

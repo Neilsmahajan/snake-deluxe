@@ -3,6 +3,7 @@ package game
 type Snake struct {
 	Body        []Point
 	Direction   Direction
+	Score       int
 	GrowCounter int
 }
 

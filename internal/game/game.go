@@ -14,7 +14,6 @@ type Game struct {
 	SnakeObjects []*Snake
 	GameState    GameState
 	Food         Point
-	Score        int
 	random       *rand.Rand
 }
 
@@ -25,7 +24,6 @@ func NewGame(width, height int, speed time.Duration, multiplayer, powerups bool)
 		Speed:       speed,
 		Multiplayer: multiplayer,
 		Powerups:    powerups,
-		Score:       0,
 		Food:        Point{},
 		random:      rand.New(rand.NewSource(time.Now().UnixNano())),
 	}
