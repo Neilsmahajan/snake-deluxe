@@ -24,6 +24,7 @@ func (gameModel GameModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		// gameModel.x, gameModel.xVelocity = gameModel.spring.Update(gameModel.x, gameModel.xVelocity, gameModel.targetX)
 		// gameModel.y, gameModel.yVelocity = gameModel.spring.Update(gameModel.y, gameModel.yVelocity, gameModel.targetY)
 		// drawEllipse(&gameModel.cells, gameModel.x, gameModel.y, 16, 8)
+		gameModel.snakeGame.Tick()
 		return gameModel, gameModel.animate()
 	default:
 		return gameModel, nil

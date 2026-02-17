@@ -8,20 +8,16 @@ const (
 	GameOver
 )
 
-type Game struct {
-	Width       int
-	Height      int
-	Speed       int
-	Multiplayer bool
-	Powerups    bool
+type Point struct {
+	X int
+	Y int
 }
 
-func NewGame(width, height, speed int, multiplayer, powerups bool) *Game {
-	return &Game{
-		Width:       width,
-		Height:      height,
-		Speed:       speed,
-		Multiplayer: multiplayer,
-		Powerups:    powerups,
-	}
-}
+type Direction int
+
+const (
+	Up Direction = iota
+	Down
+	Left
+	Right
+)

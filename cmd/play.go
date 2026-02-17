@@ -117,12 +117,12 @@ func playSnakeGame(cmd *cobra.Command, _ []string) {
 		os.Exit(1)
 	}
 
-	// harmonicaModel := harmonica_tui.NewHarmonicaModel()
-	// harmonicaProgram := tea.NewProgram(harmonicaModel, tea.WithAltScreen(), tea.WithMouseCellMotion())
-	// if _, err := harmonicaProgram.Run(); err != nil {
-	// 	fmt.Printf("Error running harmonica: %v\n", err)
-	// 	os.Exit(1)
-	// }
+	//harmonicaModel := harmonica_tui.NewHarmonicaModel()
+	//harmonicaProgram := tea.NewProgram(harmonicaModel, tea.WithAltScreen(), tea.WithMouseCellMotion())
+	//if _, err := harmonicaProgram.Run(); err != nil {
+	//	fmt.Printf("Error running harmonica: %v\n", err)
+	//	os.Exit(1)
+	//}
 }
 
 func retrieveGameConfigs(cmd *cobra.Command) (*GameConfig, bool) {

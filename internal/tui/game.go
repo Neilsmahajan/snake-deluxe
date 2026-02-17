@@ -4,6 +4,7 @@ import (
 	"time"
 
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/neilsmahajan/snake-deluxe/internal/game"
 )
 
 type GameModel struct {
@@ -13,16 +14,21 @@ type GameModel struct {
 	Multiplayer bool
 	Powerups    bool
 	cells       cellbuffer
+	snakeGame   *game.Game
 }
 
 func NewGameModel(width, height, speed int, multiplayer, powerups bool) GameModel {
+	speedDuration := time.Duration(speed) * time.Millisecond
+	sg := game.NewGame(width, height, speedDuration, multiplayer, powerups)
+	sg.Init()
 	return GameModel{
 		Width:       width,
 		Height:      height,
-		Speed:       time.Duration(speed) * time.Millisecond,
+		Speed:       speedDuration,
 		Multiplayer: multiplayer,
 		Powerups:    powerups,
 		cells:       cellbuffer{},
+		snakeGame:   sg,
 	}
 }
 
