@@ -136,17 +136,19 @@ func retrieveGameConfigs(cmd *cobra.Command) (*GameConfig, bool) {
 	promptCfg := tui.PromptConfig{
 		PromptWidth:       !cmd.Flags().Changed("width"),
 		PromptHeight:      !cmd.Flags().Changed("height"),
+		PromptSpeed:       !cmd.Flags().Changed("speed"),
 		PromptMultiplayer: !cmd.Flags().Changed("multiplayer"),
 		PromptPowerups:    !cmd.Flags().Changed("powerups"),
 
 		Width:       config.width,
 		Height:      config.height,
+		Speed:       config.speed,
 		Multiplayer: config.multiplayer,
 		Powerups:    config.powerups,
 	}
 
 	needsPrompt := (promptCfg.PromptWidth || promptCfg.PromptHeight ||
-		promptCfg.PromptMultiplayer || promptCfg.PromptPowerups) && !cmd.Flags().Changed("quick")
+		promptCfg.PromptSpeed || promptCfg.PromptMultiplayer || promptCfg.PromptPowerups) && !cmd.Flags().Changed("quick")
 
 	if needsPrompt {
 		m := tui.InitialModel(promptCfg)
@@ -165,6 +167,7 @@ func retrieveGameConfigs(cmd *cobra.Command) (*GameConfig, bool) {
 
 		config.width = result.Width
 		config.height = result.Height
+		config.speed = result.Speed
 		config.multiplayer = result.Multiplayer
 		config.powerups = result.Powerups
 	}

@@ -19,6 +19,11 @@ func (m Model) View() string {
 		switch f.kind {
 		case "text":
 			ti := m.textInputs[f.key]
+			if focused {
+				b.WriteString(focusedStyle.Render(f.label + ": "))
+			} else {
+				b.WriteString(blurredStyle.Render(f.label + ": "))
+			}
 			b.WriteString(ti.View())
 		case "toggle":
 			val := m.toggles[f.key]

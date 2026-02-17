@@ -13,11 +13,13 @@ import (
 type PromptConfig struct {
 	PromptWidth       bool
 	PromptHeight      bool
+	PromptSpeed       bool
 	PromptMultiplayer bool
 	PromptPowerups    bool
 
 	Width       int
 	Height      int
+	Speed       int
 	Multiplayer bool
 	Powerups    bool
 }
@@ -26,6 +28,7 @@ type PromptConfig struct {
 type PromptResult struct {
 	Width       int
 	Height      int
+	Speed       int
 	Multiplayer bool
 	Powerups    bool
 	Cancelled   bool
@@ -58,6 +61,7 @@ func (m Model) Result() PromptResult {
 
 	width := m.defaults.Width
 	height := m.defaults.Height
+	speed := m.defaults.Speed
 	multiplayer := m.defaults.Multiplayer
 	powerups := m.defaults.Powerups
 
@@ -71,6 +75,11 @@ func (m Model) Result() PromptResult {
 			height = v
 		}
 	}
+	if ti, ok := m.textInputs["speed"]; ok {
+		if v, err := strconv.Atoi(ti.Value()); err == nil && v > 0 {
+			speed = v
+		}
+	}
 	if v, ok := m.toggles["multiplayer"]; ok {
 		multiplayer = v
 	}
@@ -81,6 +90,7 @@ func (m Model) Result() PromptResult {
 	return PromptResult{
 		Width:       width,
 		Height:      height,
+		Speed:       speed,
 		Multiplayer: multiplayer,
 		Powerups:    powerups,
 	}
@@ -99,6 +109,9 @@ func InitialModel(cfg PromptConfig) Model {
 	}
 	if cfg.PromptHeight {
 		m.fields = append(m.fields, promptField{kind: "text", label: "Height", key: "height"})
+	}
+	if cfg.PromptSpeed {
+		m.fields = append(m.fields, promptField{kind: "text", label: "Speed (ms)", key: "speed"})
 	}
 	if cfg.PromptMultiplayer {
 		m.fields = append(m.fields, promptField{kind: "toggle", label: "Multiplayer", key: "multiplayer"})
@@ -119,6 +132,8 @@ func InitialModel(cfg PromptConfig) Model {
 				ti.SetValue(strconv.Itoa(cfg.Width))
 			case "height":
 				ti.SetValue(strconv.Itoa(cfg.Height))
+			case "speed":
+				ti.SetValue(strconv.Itoa(cfg.Speed))
 			}
 			m.textInputs[f.key] = ti
 		case "toggle":
