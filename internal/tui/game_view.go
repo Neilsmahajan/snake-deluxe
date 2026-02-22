@@ -1,5 +1,12 @@
 package tui
 
+import (
+	"fmt"
+	"strings"
+
+	"github.com/neilsmahajan/snake-deluxe/internal/game"
+)
+
 const (
 	borderHorizontal  = "─"
 	borderVertical    = "│"
@@ -21,6 +28,14 @@ func (gameModel GameModel) View() string {
 		return "Loading..."
 	}
 
+	if gameModel.SnakeGame.GameState == game.GameOver {
+		return gameModel.gameOverView()
+	}
+
+	return gameModel.playingView()
+}
+
+func (gameModel GameModel) playingView() string {
 	gameModel.Cells.wipe()
 
 	w := gameModel.Cells.width()
@@ -57,4 +72,64 @@ func (gameModel GameModel) View() string {
 	gameModel.Cells.set(food.X+1, food.Y+1, foodChar)
 
 	return gameModel.Cells.String()
+}
+
+func (gameModel GameModel) gameOverView() string {
+	w := gameModel.Cells.width()
+	h := gameModel.Cells.height()
+
+	var lines []string
+
+	lines = append(lines, "GAME OVER")
+	lines = append(lines, "")
+
+	if gameModel.Multiplayer {
+		for i, snake := range gameModel.SnakeGame.SnakeObjects {
+			lines = append(lines, fmt.Sprintf("Player %d Score: %d", i+1, snake.Score))
+		}
+		lines = append(lines, "")
+
+		switch gameModel.SnakeGame.Winner {
+		case -1:
+			lines = append(lines, "It's a Draw!")
+		default:
+			lines = append(lines, fmt.Sprintf("Player %d Wins!", gameModel.SnakeGame.Winner))
+		}
+	} else {
+		lines = append(lines, fmt.Sprintf("Score: %d", gameModel.SnakeGame.SnakeObjects[0].Score))
+	}
+
+	lines = append(lines, "")
+	lines = append(lines, "Press R to Restart")
+	lines = append(lines, "Press Q to Quit")
+
+	// Center the text block inside the game area
+	var b strings.Builder
+	totalLines := h
+	textHeight := len(lines)
+	padTop := (totalLines - textHeight) / 2
+
+	for y := 0; y < totalLines; y++ {
+		lineIdx := y - padTop
+		if lineIdx >= 0 && lineIdx < textHeight {
+			text := lines[lineIdx]
+			padLeft := (w - len(text)) / 2
+			if padLeft < 0 {
+				padLeft = 0
+			}
+			b.WriteString(strings.Repeat(" ", padLeft))
+			b.WriteString(text)
+			remaining := w - padLeft - len(text)
+			if remaining > 0 {
+				b.WriteString(strings.Repeat(" ", remaining))
+			}
+		} else {
+			b.WriteString(strings.Repeat(" ", w))
+		}
+		if y < totalLines-1 {
+			b.WriteRune('\n')
+		}
+	}
+
+	return b.String()
 }

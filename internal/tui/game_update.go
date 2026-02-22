@@ -12,6 +12,18 @@ type frameMsg struct{}
 func (gameModel GameModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.KeyMsg:
+		// Game-over screen controls
+		if gameModel.SnakeGame.GameState == game.GameOver {
+			switch msg.String() {
+			case "ctrl+c", "esc", "q":
+				return gameModel, tea.Quit
+			case "r":
+				gameModel.SnakeGame.Init()
+				return gameModel, gameModel.animate()
+			}
+			return gameModel, nil
+		}
+
 		switch msg.String() {
 		case "ctrl+c", "esc":
 			return gameModel, tea.Quit
@@ -47,7 +59,7 @@ func (gameModel GameModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 		gameModel.SnakeGame.Tick()
 		if gameModel.SnakeGame.GameState == game.GameOver {
-			return gameModel, tea.Quit
+			return gameModel, nil
 		}
 		return gameModel, gameModel.animate()
 	default:

@@ -15,6 +15,7 @@ type Game struct {
 	GameState    GameState
 	Food         Point
 	random       *rand.Rand
+	Winner       int
 }
 
 func NewGame(width, height int, speed time.Duration, multiplayer, powerups bool) *Game {
@@ -37,12 +38,15 @@ func (g *Game) Init() {
 		g.SnakeObjects = append(g.SnakeObjects, s2)
 	}
 	g.GameState = Playing
+	g.Winner = 0
 	g.SpawnFood()
 }
 
 func (g *Game) Tick() {
 	for _, snake := range g.SnakeObjects {
-		snake.MoveSnake()
+		if snake.Alive {
+			snake.MoveSnake()
+		}
 	}
 
 	if g.collisionDetected() {
@@ -58,19 +62,29 @@ func (g *Game) Snake() *Snake {
 }
 
 func (g *Game) collisionDetected() bool {
+	diedThisTick := make([]bool, len(g.SnakeObjects))
+
 	for i, snake := range g.SnakeObjects {
+		if !snake.Alive {
+			continue
+		}
 		head := snake.Body[0]
 
 		// Check wall collisions
 		if head.X < 0 || head.X >= g.Width || head.Y < 0 || head.Y >= g.Height {
-			return true
+			diedThisTick[i] = true
+			continue
 		}
 
 		// Check self-collisions
 		for j := 1; j < len(snake.Body); j++ {
 			if head == snake.Body[j] {
-				return true
+				diedThisTick[i] = true
+				break
 			}
+		}
+		if diedThisTick[i] {
+			continue
 		}
 
 		// Check collisions with other snakes
@@ -80,10 +94,54 @@ func (g *Game) collisionDetected() bool {
 			}
 			for _, p := range other.Body {
 				if head == p {
-					return true
+					diedThisTick[i] = true
+					break
 				}
+			}
+			if diedThisTick[i] {
+				break
 			}
 		}
 	}
-	return false
+
+	anyDied := false
+	for i, died := range diedThisTick {
+		if died {
+			g.SnakeObjects[i].Alive = false
+			anyDied = true
+		}
+	}
+
+	if anyDied {
+		g.determineWinner()
+	}
+
+	return anyDied
+}
+
+// determineWinner sets g.Winner based on which snakes are still alive.
+// Winner > 0 means that player won (1-indexed). Winner == -1 means draw.
+func (g *Game) determineWinner() {
+	var alive []int
+	for i, s := range g.SnakeObjects {
+		if s.Alive {
+			alive = append(alive, i)
+		}
+	}
+
+	switch {
+	case len(alive) == 1:
+		g.Winner = alive[0] + 1
+	case len(alive) == 0 && g.Multiplayer:
+		// Both died on the same tick — higher score wins, else draw
+		s0 := g.SnakeObjects[0].Score
+		s1 := g.SnakeObjects[1].Score
+		if s0 > s1 {
+			g.Winner = 1
+		} else if s1 > s0 {
+			g.Winner = 2
+		} else {
+			g.Winner = -1 // draw
+		}
+	}
 }

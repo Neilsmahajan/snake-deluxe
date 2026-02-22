@@ -5,6 +5,7 @@ type Snake struct {
 	Direction   Direction
 	Score       int
 	GrowCounter int
+	Alive       bool
 }
 
 func NewSnake(initialPosition Point, initialDirection Direction) *Snake {
@@ -14,6 +15,7 @@ func NewSnake(initialPosition Point, initialDirection Direction) *Snake {
 		Body:        body,
 		Direction:   initialDirection,
 		GrowCounter: 0,
+		Alive:       true,
 	}
 }
 
