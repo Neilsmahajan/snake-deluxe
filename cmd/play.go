@@ -32,7 +32,7 @@ func newGameConfig(quick bool, width, height, speed int, multiplayer, powerups b
 		return &GameConfig{
 			width:       40,
 			height:      20,
-			speed:       120,
+			speed:       7,
 			multiplayer: false,
 			powerups:    false,
 		}
@@ -59,8 +59,8 @@ func validateFlags(cmd *cobra.Command, config *GameConfig) error {
 		return fmt.Errorf("height must be a positive integer")
 	}
 
-	if config.speed <= 0 {
-		return fmt.Errorf("speed must be a positive integer")
+	if config.speed <= 0 || config.speed > 10 {
+		return fmt.Errorf("speed must be a between 1 and 10")
 	}
 
 	return nil
@@ -189,7 +189,7 @@ func init() {
 	playCmd.Flags().BoolP("quick", "q", false, "Enable quick start with default settings")
 	playCmd.Flags().IntP("width", "w", 40, "Board width")
 	playCmd.Flags().IntP("height", "H", 20, "Board height")
-	playCmd.Flags().IntP("speed", "s", 120, "Tick speed in miliseconds")
+	playCmd.Flags().IntP("speed", "s", 7, "Tick speed in miliseconds")
 	playCmd.Flags().BoolP("multiplayer", "m", false, "Enable local multiplayer")
 	playCmd.Flags().BoolP("powerups", "p", false, "Enable power ups")
 }

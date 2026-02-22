@@ -111,7 +111,7 @@ func InitialModel(cfg PromptConfig) Model {
 		m.fields = append(m.fields, promptField{kind: "text", label: "Height", key: "height"})
 	}
 	if cfg.PromptSpeed {
-		m.fields = append(m.fields, promptField{kind: "text", label: "Speed (ms)", key: "speed"})
+		m.fields = append(m.fields, promptField{kind: "text", label: "Speed (1-10)", key: "speed"})
 	}
 	if cfg.PromptMultiplayer {
 		m.fields = append(m.fields, promptField{kind: "toggle", label: "Multiplayer", key: "multiplayer"})

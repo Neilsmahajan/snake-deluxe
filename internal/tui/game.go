@@ -18,7 +18,7 @@ type GameModel struct {
 }
 
 func NewGameModel(width, height, speed int, multiplayer, powerups bool) GameModel {
-	speedDuration := time.Duration(speed) * time.Millisecond
+	speedDuration := time.Duration(330-speed*30) * time.Millisecond
 	sg := game.NewGame(width, height, speedDuration, multiplayer, powerups)
 	sg.Init()
 	return GameModel{
