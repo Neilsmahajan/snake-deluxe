@@ -15,6 +15,7 @@ const (
 	borderBottomLeft  = "└"
 	borderBottomRight = "┘"
 	foodChar          = "●"
+	powerupChar       = "p"
 )
 
 // Per-player snake characters.
@@ -100,6 +101,10 @@ func (gameModel GameModel) playingView() string {
 	// Draw food
 	food := gameModel.SnakeGame.Food
 	gameModel.Cells.set(food.X+1, food.Y+1, foodChar)
+
+	// Draw powerup
+	powerup := gameModel.SnakeGame.Powerups
+	gameModel.Cells.set(powerup.X+1, powerup.Y+1, powerupChar)
 
 	return gameModel.Cells.String()
 }
