@@ -14,7 +14,7 @@ func (gameModel GameModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.KeyMsg:
 		// Game-over screen controls
 		if gameModel.SnakeGame.GameState == game.GameOver ||
-			gameModel.SnakeGame.GameState == game.Starting {
+			gameModel.SnakeGame.GameState == game.Paused {
 			switch msg.String() {
 			case "ctrl+c", "esc", "q":
 				return gameModel, tea.Quit
@@ -27,8 +27,12 @@ func (gameModel GameModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 
 		switch msg.String() {
-		case "ctrl+c", "esc":
+		case "ctrl+c":
 			return gameModel, tea.Quit
+
+		case "enter", "esc", "p":
+			gameModel.SnakeGame.GameState = game.Paused
+			return gameModel, gameModel.animate()
 
 		// Player 1 controls: WASD / vim keys
 		case "w", "k":
@@ -61,7 +65,7 @@ func (gameModel GameModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 		gameModel.SnakeGame.Tick()
 		if gameModel.SnakeGame.GameState == game.GameOver ||
-			gameModel.SnakeGame.GameState == game.Starting {
+			gameModel.SnakeGame.GameState == game.Paused {
 			return gameModel, nil
 		}
 		return gameModel, gameModel.animate()
