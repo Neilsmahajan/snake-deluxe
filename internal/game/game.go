@@ -13,7 +13,7 @@ type Game struct {
 	Powerups     map[Point]bool
 	SnakeObjects []*Snake
 	GameState    GameState
-	Food         Point
+	Food         map[Point]bool
 	random       *rand.Rand
 	Winner       int
 }
@@ -25,12 +25,11 @@ func NewGame(width, height int, speed time.Duration, multiplayer, powerups bool)
 		Speed:       speed,
 		Multiplayer: multiplayer,
 		GameState:   Paused,
-		Food:        Point{},
+		Food:        make(map[Point]bool),
 		random:      rand.New(rand.NewSource(time.Now().UnixNano())),
 	}
 	if powerups {
 		newGame.Powerups = make(map[Point]bool)
-		newGame.SpawnPowerup()
 	}
 	return newGame
 }
@@ -43,6 +42,9 @@ func (g *Game) Init() {
 		g.SnakeObjects = append(g.SnakeObjects, s2)
 	}
 	g.Winner = 0
+	if g.Powerups != nil {
+		g.SpawnPowerup()
+	}
 	g.SpawnFood()
 }
 
