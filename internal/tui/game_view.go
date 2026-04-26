@@ -102,9 +102,10 @@ func (gameModel GameModel) playingView() string {
 	food := gameModel.SnakeGame.Food
 	gameModel.Cells.set(food.X+1, food.Y+1, foodChar)
 
-	// Draw powerup
-	powerup := gameModel.SnakeGame.Powerups
-	gameModel.Cells.set(powerup.X+1, powerup.Y+1, powerupChar)
+	// Draw powerups
+	for powerup, _ := range gameModel.SnakeGame.Powerups {
+		gameModel.Cells.set(powerup.X+1, powerup.Y+1, powerupChar)
+	}
 
 	return gameModel.Cells.String()
 }
