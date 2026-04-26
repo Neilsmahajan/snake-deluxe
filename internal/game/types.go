@@ -3,7 +3,8 @@ package game
 type GameState int
 
 const (
-	Playing GameState = iota
+	Starting GameState = iota
+	Playing
 	Paused
 	GameOver
 )

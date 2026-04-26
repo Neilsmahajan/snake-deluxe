@@ -25,6 +25,7 @@ func NewGame(width, height int, speed time.Duration, multiplayer, powerups bool)
 		Speed:       speed,
 		Multiplayer: multiplayer,
 		Powerups:    powerups,
+		GameState:   Starting,
 		Food:        Point{},
 		random:      rand.New(rand.NewSource(time.Now().UnixNano())),
 	}
@@ -37,7 +38,6 @@ func (g *Game) Init() {
 		s2 := NewSnake(Point{X: g.Width / 4, Y: g.Height / 4}, Right)
 		g.SnakeObjects = append(g.SnakeObjects, s2)
 	}
-	g.GameState = Playing
 	g.Winner = 0
 	g.SpawnFood()
 }
