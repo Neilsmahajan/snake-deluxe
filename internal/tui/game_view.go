@@ -28,11 +28,40 @@ func (gameModel GameModel) View() string {
 		return "Loading..."
 	}
 
-	if gameModel.SnakeGame.GameState == game.GameOver {
+	switch gameModel.SnakeGame.GameState {
+	case game.Starting:
+		return gameModel.gameStartingView()
+	case game.Playing:
+		return gameModel.playingView()
+	case game.GameOver:
 		return gameModel.gameOverView()
+	default:
+		return "Unknown Game State"
+	}
+}
+
+func (gameModel GameModel) gameStartingView() string {
+	var lines []string
+
+	lines = append(lines, "SNAKE DELUXE")
+	lines = append(lines, "")
+	lines = append(lines, "Mode: ")
+
+	if gameModel.Multiplayer {
+		lines = append(lines, "Multiplayer")
+		lines = append(lines, "")
+		lines = append(lines, "Player 1 Controls: WASD / vim keys")
+		lines = append(lines, "")
+		lines = append(lines, "Player 2 Controls: Arrow Keys")
+		lines = append(lines, "")
+	} else {
+		lines = append(lines, "Single Player")
 	}
 
-	return gameModel.playingView()
+	lines = append(lines, "Press Q to Quit")
+	lines = append(lines, "Press Enter to Start")
+
+	return gameModel.centerText(lines)
 }
 
 func (gameModel GameModel) playingView() string {
@@ -75,9 +104,6 @@ func (gameModel GameModel) playingView() string {
 }
 
 func (gameModel GameModel) gameOverView() string {
-	w := gameModel.Cells.width()
-	h := gameModel.Cells.height()
-
 	var lines []string
 
 	lines = append(lines, "GAME OVER")
@@ -103,9 +129,15 @@ func (gameModel GameModel) gameOverView() string {
 	lines = append(lines, "Press R to Restart")
 	lines = append(lines, "Press Q to Quit")
 
-	// Center the text block inside the game area
+	return gameModel.centerText(lines)
+}
+
+// Center the text block inside the game area
+func (gameModel GameModel) centerText(lines []string) string {
 	var b strings.Builder
-	totalLines := h
+
+	width := gameModel.Cells.width()
+	totalLines := gameModel.Cells.height()
 	textHeight := len(lines)
 	padTop := (totalLines - textHeight) / 2
 
@@ -113,18 +145,18 @@ func (gameModel GameModel) gameOverView() string {
 		lineIdx := y - padTop
 		if lineIdx >= 0 && lineIdx < textHeight {
 			text := lines[lineIdx]
-			padLeft := (w - len(text)) / 2
+			padLeft := (width - len(text)) / 2
 			if padLeft < 0 {
 				padLeft = 0
 			}
 			b.WriteString(strings.Repeat(" ", padLeft))
 			b.WriteString(text)
-			remaining := w - padLeft - len(text)
+			remaining := width - padLeft - len(text)
 			if remaining > 0 {
 				b.WriteString(strings.Repeat(" ", remaining))
 			}
 		} else {
-			b.WriteString(strings.Repeat(" ", w))
+			b.WriteString(strings.Repeat(" ", width))
 		}
 		if y < totalLines-1 {
 			b.WriteRune('\n')
