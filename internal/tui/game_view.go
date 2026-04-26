@@ -29,8 +29,8 @@ func (gameModel GameModel) View() string {
 	}
 
 	switch gameModel.SnakeGame.GameState {
-	case game.Starting:
-		return gameModel.gameStartingView()
+	case game.Paused:
+		return gameModel.pausedView()
 	case game.Playing:
 		return gameModel.playingView()
 	case game.GameOver:
@@ -40,26 +40,27 @@ func (gameModel GameModel) View() string {
 	}
 }
 
-func (gameModel GameModel) gameStartingView() string {
+func (gameModel GameModel) pausedView() string {
 	var lines []string
 
 	lines = append(lines, "SNAKE DELUXE")
 	lines = append(lines, "")
-	lines = append(lines, "Mode: ")
 
 	if gameModel.Multiplayer {
-		lines = append(lines, "Multiplayer")
+		lines = append(lines, "Mode: Multiplayer")
 		lines = append(lines, "")
 		lines = append(lines, "Player 1 Controls: WASD / vim keys")
 		lines = append(lines, "")
 		lines = append(lines, "Player 2 Controls: Arrow Keys")
-		lines = append(lines, "")
 	} else {
-		lines = append(lines, "Single Player")
+		lines = append(lines, "Mode: Single Player")
+		lines = append(lines, "")
+		lines = append(lines, "Controls: Arrow Keys / WASD / vim keys")
 	}
 
+	lines = append(lines, "")
 	lines = append(lines, "Press Q to Quit")
-	lines = append(lines, "Press Enter to Start")
+	lines = append(lines, "Press Enter to Play")
 
 	return gameModel.centerText(lines)
 }

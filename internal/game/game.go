@@ -25,7 +25,7 @@ func NewGame(width, height int, speed time.Duration, multiplayer, powerups bool)
 		Speed:       speed,
 		Multiplayer: multiplayer,
 		Powerups:    powerups,
-		GameState:   Starting,
+		GameState:   Paused,
 		Food:        Point{},
 		random:      rand.New(rand.NewSource(time.Now().UnixNano())),
 	}

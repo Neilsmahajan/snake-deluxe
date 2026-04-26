@@ -12,23 +12,28 @@ type frameMsg struct{}
 func (gameModel GameModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.KeyMsg:
-		// Game-over screen controls
-		if gameModel.SnakeGame.GameState == game.GameOver ||
-			gameModel.SnakeGame.GameState == game.Starting {
+		gameState := gameModel.SnakeGame.GameState
+		if gameState == game.GameOver || gameState == game.Paused {
 			switch msg.String() {
 			case "ctrl+c", "esc", "q":
 				return gameModel, tea.Quit
 			case "r", "enter":
 				gameModel.SnakeGame.GameState = game.Playing
-				gameModel.SnakeGame.Init()
+				if gameState == game.GameOver {
+					gameModel.SnakeGame.Init()
+				}
 				return gameModel, gameModel.animate()
 			}
 			return gameModel, nil
 		}
 
 		switch msg.String() {
-		case "ctrl+c", "esc":
+		case "ctrl+c":
 			return gameModel, tea.Quit
+
+		case "enter", "esc", "p":
+			gameModel.SnakeGame.GameState = game.Paused
+			return gameModel, gameModel.animate()
 
 		// Player 1 controls: WASD / vim keys
 		case "w", "k":
@@ -61,7 +66,7 @@ func (gameModel GameModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 		gameModel.SnakeGame.Tick()
 		if gameModel.SnakeGame.GameState == game.GameOver ||
-			gameModel.SnakeGame.GameState == game.Starting {
+			gameModel.SnakeGame.GameState == game.Paused {
 			return gameModel, nil
 		}
 		return gameModel, gameModel.animate()
