@@ -1,22 +1,38 @@
 package game
 
+import "time"
+
 type Snake struct {
-	Body        []Point
-	Direction   Direction
-	Score       int
-	GrowCounter int
-	Alive       bool
+	Body            []Point
+	Direction       Direction
+	Score           int
+	GrowCounter     int
+	Alive           bool
+	MoveEveryNTicks int
+	TickCounter     int
+	BoostUntil      time.Time
 }
 
 func NewSnake(initialPosition Point, initialDirection Direction) *Snake {
 	body := make([]Point, 1)
 	body[0] = initialPosition
 	return &Snake{
-		Body:        body,
-		Direction:   initialDirection,
-		GrowCounter: 0,
-		Alive:       true,
+		Body:            body,
+		Direction:       initialDirection,
+		GrowCounter:     0,
+		Alive:           true,
+		MoveEveryNTicks: 2,
+		TickCounter:     0,
 	}
+}
+
+func (snake *Snake) ShouldMove() bool {
+	snake.TickCounter++
+	if snake.Alive && snake.TickCounter >= snake.MoveEveryNTicks {
+		snake.TickCounter = 0
+		return true
+	}
+	return false
 }
 
 func (snake *Snake) MoveSnake() {

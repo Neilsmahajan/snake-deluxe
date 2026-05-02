@@ -86,7 +86,7 @@ func (gameModel GameModel) arrowSnake() *game.Snake {
 }
 
 func (gameModel GameModel) animate() tea.Cmd {
-	return tea.Tick(gameModel.Speed, func(_ time.Time) tea.Msg {
+	return tea.Tick(gameModel.SnakeGame.Speed, func(_ time.Time) tea.Msg {
 		return frameMsg{}
 	})
 }
