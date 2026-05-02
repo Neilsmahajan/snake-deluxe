@@ -19,7 +19,7 @@ all: test build
 
 .PHONY: build
 build:
-	$(GOBUILD) -o $(BINARY_NAME) -v ./cmd/
+	$(GOBUILD) -o $(BINARY_NAME) -v
 
 .PHONY: test
 test:

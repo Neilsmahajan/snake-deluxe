@@ -24,9 +24,9 @@ func (g *Game) CheckPowerupCollision() bool {
 		head := snake.Body[0]
 		for powerup, _ := range g.Powerups {
 			if head == powerup {
-				g.Speed = g.Speed / 2
-				time.AfterFunc(5*time.Second, func() {
-					g.Speed = g.Speed * 2
+				snake.MoveEveryNTicks = 1
+				time.AfterFunc(3*time.Second, func() {
+					snake.MoveEveryNTicks = 2
 				})
 				delete(g.Powerups, powerup)
 				g.SpawnPowerup()

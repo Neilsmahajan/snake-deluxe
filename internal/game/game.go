@@ -50,7 +50,7 @@ func (g *Game) Init() {
 
 func (g *Game) Tick() {
 	for _, snake := range g.SnakeObjects {
-		if snake.Alive {
+		if snake.ShouldMove() {
 			snake.MoveSnake()
 		}
 	}
