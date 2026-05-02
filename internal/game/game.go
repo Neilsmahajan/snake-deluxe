@@ -52,6 +52,9 @@ func (g *Game) Tick() {
 	for _, snake := range g.SnakeObjects {
 		if snake.ShouldMove() {
 			snake.MoveSnake()
+			if time.Now().After(snake.BoostUntil) {
+				snake.MoveEveryNTicks = 2
+			}
 		}
 	}
 

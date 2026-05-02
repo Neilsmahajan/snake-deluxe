@@ -1,5 +1,7 @@
 package game
 
+import "time"
+
 type Snake struct {
 	Body            []Point
 	Direction       Direction
@@ -8,6 +10,7 @@ type Snake struct {
 	Alive           bool
 	MoveEveryNTicks int
 	TickCounter     int
+	BoostUntil      time.Time
 }
 
 func NewSnake(initialPosition Point, initialDirection Direction) *Snake {
