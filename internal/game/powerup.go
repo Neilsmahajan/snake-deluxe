@@ -35,3 +35,9 @@ func (g *Game) CheckPowerupCollision() bool {
 	}
 	return false
 }
+
+func (g *Game) DeleteAllPowerups() {
+	for powerup, _ := range g.Powerups {
+		delete(g.Powerups, powerup)
+	}
+}

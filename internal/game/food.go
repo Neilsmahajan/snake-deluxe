@@ -32,3 +32,9 @@ func (g *Game) CheckFoodCollision() bool {
 	}
 	return false
 }
+
+func (g *Game) DeleteAllFood() {
+	for food, _ := range g.Food {
+		delete(g.Food, food)
+	}
+}

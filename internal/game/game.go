@@ -60,6 +60,8 @@ func (g *Game) Tick() {
 
 	if g.collisionDetected() {
 		g.GameState = GameOver
+		g.DeleteAllFood()
+		g.DeleteAllPowerups()
 		return
 	}
 
